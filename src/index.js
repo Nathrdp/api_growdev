@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import * as dotenv from 'dotenv';
 import {growdevers} from './dados.js';
 import { randomUUID } from 'crypto';
@@ -7,10 +8,13 @@ import { logMiddleware, logRequestMiddleware,
     logBody, blockNaoMatriculadosMiddleware } from './middlewares.js';
 
 
+
 dotenv.config();
 
 const app = express();
 app.use(express.json());
+app.use(cors());
+
 app.use(logMiddleware);
 
 //Criar rotas
